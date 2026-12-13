@@ -1,0 +1,32 @@
+digraph WizardIQ {
+graph [bgcolor="#0b0b18",ranksep=.43,nodesep=.27,pad=.36,labelloc=t,labeljust=l,label="WizardIQ    /    System architecture\n ",fontname="DejaVu Sans Bold",fontsize=22,fontcolor="white"]
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,penwidth=1.2,margin=".19,.14",fillcolor="#211c40",color="#9475ee",fontcolor="#f2efff"]
+edge [color="#ada1d9",arrowsize=.65,penwidth=1.3]
+user[label="01   /   Entrepreneur\nTown or map pin   ·   Budget   ·   Optional idea"]
+web[label="React dashboard\nLocation picker   ·   Ranked results   ·   Reports"]
+api[label="02   /   FastAPI   •   Swagger UI",fillcolor="#113338",color="#41dcc6"]
+auth[label="Accounts\nArgon2id   +   JWT",fillcolor="#113338",color="#41dcc6"]
+records[label="Profiles   ·   History\nReports   ·   Feedback",fillcolor="#113338",color="#41dcc6"]
+db[shape=cylinder,label="MongoDB\nAccount collections",fillcolor="#113338",color="#41dcc6"]
+geo[label="03   /   Location analysis\nTown boundary or pin radius"]
+spatial[shape=cylinder,label="MongoDB   •   2dsphere\nPlaces   ·   Costs   ·   Areas"]
+external[label="OpenStreetMap\nLicensed local datasets"]
+clean[label="Validate, deduplicate\nRecord source and date"]
+rank[label="04   /   Recommendation engine\nDemand   ·   Competition   ·   Budget"]
+review[label="Separate training consent\nReview and anonymise"]
+ml[label="Offline model training\nEvaluate before use"]
+out[label="05   /   Dashboard results\nRanked ideas   ·   Reasons   ·   Evidence gaps"]
+user -> web -> api
+api -> auth -> records -> db [color="#41dcc6"]
+api -> geo
+external -> clean -> spatial
+geo -> spatial [dir=both]
+geo -> rank
+db -> review -> ml -> rank [style=dashed]
+rank -> out
+{rank=same;auth;geo;external}
+{rank=same;records;clean}
+{rank=same;db;spatial}
+legend[shape=plaintext,fontsize=11,fontcolor="#c8c1e8",label="Teal = Module 1 API     /     Violet = planned integration     /     Dashed = future learning path"]
+out->legend[style=invis]
+}
